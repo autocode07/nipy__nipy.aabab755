@@ -192,23 +192,6 @@ class HistogramRegistration(object):
     def subsample(self, spacing=None, npoints=None):
         self.set_fov(spacing=spacing, npoints=npoints)
 
-    def _set_similarity(self, similarity, renormalize=False, dist=None):
-        if similarity in _sms:
-            if similarity == 'slr':
-                if dist is None:
-                    raise ValueError('slr measure requires a joint intensity distribution model, '
-                                     'see `dist` argument of HistogramRegistration')
-                if dist.shape != self._joint_hist.shape:
-                    raise ValueError('Wrong shape for the `dist` argument')
-            self._similarity = similarity
-            self._similarity_call =\
-                _sms[similarity](self._joint_hist.shape, renormalize, dist)
-        else:
-            if not hasattr(similarity, '__call__'):
-                raise ValueError('similarity should be callable')
-            self._similarity = 'custom'
-            self._similarity_call = similarity
-
     def _get_similarity(self):
         return self._similarity
 
