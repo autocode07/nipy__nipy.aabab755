@@ -50,7 +50,8 @@ class XYZSpace(object):
     @property
     def z(self):
         """ z-space coordinate name """
-        return "%s-%s" % (self.name, self.z_suffix)
+        """TODO: Implement this function"""
+        pass
 
     def __repr__(self):
         return "%s('%s')" % (self.__class__.__name__, self.name)
